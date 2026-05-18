@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'ajouter' %}Ajouter{% else %}Modifier{% endif %} un étudiant — SGU{% endblock %}
+{% block page_title %}{% if mode == 'ajouter' %}Ajouter{% else %}Modifier{% endif %} un étudiant{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('liste_etudiants') }}">Étudiants</a> / {{ mode|capitalize }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>{% if mode == 'ajouter' %}Nouvel étudiant{% else %}Modifier l'étudiant{% endif %}</h2>
+    <a href="{{ url_for('liste_etudiants') }}" class="btn btn-secondary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6" />
+        </svg>
+        Retour
+    </a>
+</div>
+
+<div class="card" style="max-width:720px;">
+    <div class="card-header">
+        <span class="card-title">Informations de l'étudiant</span>
+    </div>
+    <div style="padding:24px;">
+        <form method="POST">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="nom">Nom de famille <span style="color:var(--red);">*</span></label>
+                    <input type="text" id="nom" name="nom" required value="{{ etudiant.nom if etudiant else '' }}"
+                        placeholder="Ex: Diallo" {% if mode=='modifier' %}readonly{% endif %} />
+                </div>
+                <div class="form-group">
+                    <label for="prenom">Prénom <span style="color:var(--red);">*</span></label>
+                    <input type="text" id="prenom" name="prenom" required
+                        value="{{ etudiant.prenom if etudiant else '' }}" placeholder="Ex: Aminata" {% if
+                        mode=='modifier' %}readonly{% endif %} />
+                </div>
+                <div class="form-group full">
+                    <label for="email">Adresse email <span style="color:var(--red);">*</span></label>
+                    <input type="email" id="email" name="email" required
+                        value="{{ etudiant.email if etudiant else '' }}" placeholder="prenom.nom@univ-nkc.mr" />
+                </div>
+                <div class="form-group">
+                    <label for="date_naissance">Date de naissance <span style="color:var(--red);">*</span></label>
+                    <input type="date" id="date_naissance" name="date_naissance" required
+                        value="{{ etudiant.date_naissance if etudiant else '' }}" {% if mode=='modifier' %}readonly{%
+                        endif %} />
+                </div>
+                <div class="form-group">
+                    <label for="niveau">Niveau <span style="color:var(--red);">*</span></label>
+                    <select id="niveau" name="niveau" required>
+                        {% for niv in ['L1','L2','L3','M1','M2','D'] %}
+                        <option value="{{ niv }}" {{ 'selected' if etudiant and etudiant.niveau==niv }}>{{ niv }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="departement_id">Département <span style="color:var(--red);">*</span></label>
+                    <select id="departement_id" name="departement_id" required onchange="updateFilieres()" {% if
+                        mode=='modifier' %}disabled{% endif %}>
+                        {% for dep_id, dep_info in depts_config.items() %}
+                        <option value="{{ dep_id }}" {{ 'selected' if (etudiant and etudiant.departement_id==dep_id) or
+                            (not etudiant and loop.first) }}>
+                            {{ dep_info.nom }} ({{ dep_id }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="filiere">Filière <span style="color:var(--red);">*</span></label>
+                    <select id="filiere" name="filiere" required>
+                        <!-- JS fills this -->
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ url_for('liste_etudiants') }}" class="btn btn-secondary">Annuler</a>
+                <button type="submit" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    {% if mode == 'ajouter' %}Enregistrer{% else %}Mettre à jour{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const deptsConfig = {{ depts_config | tojson | safe }};
+    const currentFiliere = "{{ etudiant.filiere if etudiant else '' }}";
+
+    function updateFilieres() {
+        const depSelect = document.getElementById("departement_id");
+        const filiereSelect = document.getElementById("filiere");
+        const depId = depSelect.value;
+        const filieres = deptsConfig[depId]?.filieres || [];
+        filiereSelect.innerHTML = "";
+        filieres.forEach(fil => {
+            const opt = document.createElement("option");
+            opt.value = fil; opt.textContent = fil;
+            if (fil === currentFiliere) opt.selected = true;
+            filiereSelect.appendChild(opt);
+        });
+    }
+    document.addEventListener("DOMContentLoaded", updateFilieres);
+</script>
+{% endblock %}

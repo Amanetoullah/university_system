@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Statistiques — {{ cours.intitule }} — SGU{% endblock %}
+{% block page_title %}Statistiques du cours{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('liste_cours') }}">Cours</a> / Statistiques{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h2>{{ cours.intitule }}</h2>
+        <div style="font-size:13px; color:var(--text-2); margin-top:4px;">
+            <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent-lt);">{{ cours.code
+                }}</span>
+            &nbsp;&bull;&nbsp;<span class="level-badge">{{ cours.niveau }}</span>
+            &nbsp;&bull;&nbsp;{{ cours.semestre }}
+        </div>
+    </div>
+    <a href="{{ url_for('liste_cours') }}" class="btn btn-secondary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6" />
+        </svg>
+        Retour
+    </a>
+</div>
+
+{% if stats.get('message') %}
+<div class="card">
+    <div class="empty-state">
+        <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+        </div>
+        <p>{{ stats.message }}</p>
+    </div>
+</div>
+{% else %}
+
+<div class="stat-grid" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));">
+    <div class="stat-card indigo">
+        <div class="stat-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+            </svg>
+        </div>
+        <div class="stat-value">{{ stats.nb_inscrits }}</div>
+        <div class="stat-label">Étudiants inscrits</div>
+    </div>
+
+    <div class="stat-card sky">
+        <div class="stat-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+        </div>
+        <div class="stat-value">{{ stats.nb_notes_saisies }}</div>
+        <div class="stat-label">Notes saisies</div>
+    </div>
+
+    <div class="stat-card amber">
+        <div class="stat-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                <polyline points="17 6 23 6 23 12" />
+            </svg>
+        </div>
+        <div class="stat-value">{{ stats.note_max }}</div>
+        <div class="stat-label">Note maximale / 20</div>
+    </div>
+
+    <div class="stat-card red">
+        <div class="stat-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="23 18 13.5 8.5 8.5 13.5 1 6" />
+                <polyline points="17 18 23 18 23 12" />
+            </svg>
+        </div>
+        <div class="stat-value">{{ stats.note_min }}</div>
+        <div class="stat-label">Note minimale / 20</div>
+    </div>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:18px;">
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title">Moyenne de la promotion</span>
+        </div>
+        <div style="padding:28px 24px; text-align:center;">
+            <div style="font-size:48px; font-weight:800; letter-spacing:-2px;
+        color:{% if stats.moyenne_classe >= 10 %}var(--green){% else %}var(--red){% endif %};">
+                {{ stats.moyenne_classe }}
+            </div>
+            <div style="font-size:14px; color:var(--text-3); margin-top:4px;">/ 20</div>
+            <div style="margin-top:16px;">
+                <div class="progress-wrap">
+                    <div class="progress-bar {% if stats.moyenne_classe >= 10 %}green{% else %}red{% endif %}"
+                        style="width:{{ (stats.moyenne_classe / 20 * 100)|round }}%;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title">Taux de réussite</span>
+        </div>
+        <div style="padding:28px 24px; text-align:center;">
+            <div style="font-size:48px; font-weight:800; letter-spacing:-2px; color:var(--green);">
+                {{ stats.taux_reussite }}
+            </div>
+            <div style="font-size:13px; color:var(--text-3); margin-top:8px;">des étudiants notés ont validé</div>
+        </div>
+    </div>
+</div>
+
+{% endif %}
+{% endblock %}

@@ -1,0 +1,261 @@
+{% extends "base.html" %}
+{% block title %}Relevé de notes — {{ etu.prenom }} {{ etu.nom }}{% endblock %}
+{% block page_title %}Relevé de notes{% endblock %}
+{% block breadcrumb %}Accueil / <a href="{{ url_for('liste_etudiants') }}"
+    style="color:var(--primary-lt);">Étudiants</a> / Relevé{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>📄 Relevé de notes officiel</h2>
+    <div>
+        <button onclick="window.print()" class="btn btn-primary" style="margin-right:10px;">🖨️ Imprimer</button>
+        <a href="{{ url_for('liste_etudiants') }}" class="btn btn-secondary">← Retour</a>
+    </div>
+</div>
+
+<style>
+    .releve-document {
+        background: #fff;
+        color: #000;
+        padding: 50px;
+        border: 1px solid #ddd;
+        font-family: "Times New Roman", Times, serif;
+        max-width: 1000px;
+        margin: 20px auto;
+        line-height: 1.4;
+        box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+
+    .doc-header {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 2px solid #000;
+        padding-bottom: 15px;
+        margin-bottom: 30px;
+    }
+
+    .univ-info {
+        text-align: left;
+    }
+
+    .univ-info h1 {
+        font-size: 18px;
+        margin: 0;
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+
+    .univ-info p {
+        font-size: 14px;
+        margin: 2px 0;
+    }
+
+    .doc-title {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .doc-title h2 {
+        font-size: 22px;
+        text-decoration: underline;
+        text-transform: uppercase;
+        margin: 0;
+    }
+
+    .student-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 30px;
+        font-size: 15px;
+    }
+
+    .info-item {
+        margin-bottom: 8px;
+    }
+
+    .info-label {
+        font-weight: bold;
+        display: inline-block;
+        width: 120px;
+    }
+
+    .grades-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+    }
+
+    .grades-table th, .grades-table td {
+        border: 1px solid #000;
+        padding: 8px;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .grades-table th {
+        background-color: #f2f2f2;
+        font-weight: bold;
+    }
+
+    .grades-table td.subject {
+        text-align: left;
+        font-weight: bold;
+    }
+
+    .summary-box {
+        margin-left: auto;
+        width: 300px;
+        border: 1px solid #000;
+        padding: 10px;
+        font-size: 15px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+    }
+
+    .summary-label {
+        font-weight: bold;
+    }
+
+    .doc-footer {
+        margin-top: 50px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .signature-box {
+        text-align: center;
+        width: 200px;
+    }
+
+    .signature-space {
+        height: 80px;
+    }
+
+    @media print {
+        body * { visibility: hidden; background: #fff !important; }
+        .releve-document, .releve-document * { visibility: visible; }
+        .releve-document {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+        }
+        .page-header, .sidebar, .topbar { display: none !important; }
+    }
+
+    .arabic {
+        font-family: 'Amiri', serif;
+        font-size: 16px;
+    }
+</style>
+
+<div class="releve-document">
+    <div class="doc-header">
+        <div class="univ-info">
+            <h1>Université de Nouakchott</h1>
+            <p>Faculté des Sciences et Techniques</p>
+            <p>Département de Mathématiques et Informatique</p>
+        </div>
+        <div class="univ-info" style="text-align: right; direction: rtl;">
+            <h1 class="arabic">جامعة نواكشوط</h1>
+            <p class="arabic">كلية العلوم والتقنيات</p>
+            <p class="arabic">قسم الرياضيات والمعلوماتية</p>
+        </div>
+    </div>
+
+    <div class="doc-title">
+        <h2>Relevé de Notes</h2>
+        <p>Année Universitaire : 2025-2026</p>
+    </div>
+
+    <div class="student-info">
+        <div>
+            <div class="info-item"><span class="info-label">Nom & Prénom :</span> {{ etu.nom }} {{ etu.prenom }}</div>
+            <div class="info-item"><span class="info-label">Matricule :</span> {{ etu.id }}</div>
+            <div class="info-item"><span class="info-label">Niveau :</span> {{ etu.niveau }}</div>
+        </div>
+        <div>
+            <div class="info-item"><span class="info-label">Filière :</span> {{ etu.filiere }}</div>
+            <div class="info-item"><span class="info-label">Date de Naiss. :</span> {{ etu.date_naissance }}</div>
+        </div>
+    </div>
+
+    <table class="grades-table">
+        <thead>
+            <tr>
+                <th rowspan="2">Unités d'Enseignement / Matières</th>
+                <th rowspan="2">Crédits</th>
+                <th colspan="4">Notes de l'étudiant</th>
+                <th rowspan="2">Note Finale</th>
+                <th rowspan="2">Résultat</th>
+            </tr>
+            <tr>
+                <th>CC</th>
+                <th>TP</th>
+                <th>Examen</th>
+                <th>Rattrap.</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in rapport.cours_suivis %}
+            <tr>
+                <td class="subject">{{ c.intitule }}</td>
+                <td>{{ "%.1f"|format(c.credits) }}</td>
+                <td>{% if c.note_cc is not none %}{{ "%.2f"|format(c.note_cc) }}{% else %}—{% endif %}</td>
+                <td>{% if c.note_tp is not none %}{{ "%.2f"|format(c.note_tp) }}{% else %}—{% endif %}</td>
+                <td>{% if c.note_examen is not none %}{{ "%.2f"|format(c.note_examen) }}{% else %}—{% endif %}</td>
+                <td>{% if c.note_rattrapage is not none %}{{ "%.2f"|format(c.note_rattrapage) }}{% else %}—{% endif %}</td>
+                <td style="font-weight:bold;">{% if c.note_finale is not none %}{{ "%.2f"|format(c.note_finale) }}{% else %}—{% endif %}</td>
+                <td>
+                    {% if c.note_finale is not none %}
+                        {% if c.note_finale >= 10 %}Validé{% else %}Ajourné{% endif %}
+                    {% else %}
+                        En attente
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="summary-box">
+        <div class="summary-row">
+            <span class="summary-label">Moyenne Générale :</span>
+            <span>{% if rapport.moyenne_generale is not none %}{{ "%.2f"|format(rapport.moyenne_generale) }}{% else %}—{% endif %} / 20</span>
+        </div>
+        <div class="summary-row">
+            <span class="summary-label">Crédits Validés :</span>
+            <span>{{ rapport.credits_valides }} / {{ rapport.credits_totaux }}</span>
+        </div>
+        <div class="summary-row" style="margin-top: 5px; border-top: 1px solid #000; padding-top: 5px;">
+            <span class="summary-label">Résultat :</span>
+            <span style="font-weight:bold;">
+                {% if rapport.moyenne_generale is not none %}
+                    {% if rapport.moyenne_generale >= 10 %}ADMIS(E){% else %}NON ADMIS(E){% endif %}
+                {% else %}
+                    —
+                {% endif %}
+            </span>
+        </div>
+    </div>
+
+    <div class="doc-footer">
+        <div>
+            <p>Fait à Nouakchott, le {{ date_today|default('13/05/2026') }}</p>
+        </div>
+        <div class="signature-box">
+            <p>Le Chef du Département</p>
+            <div class="signature-space"></div>
+            <p style="font-size: 12px;">(Signature et Cachet)</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

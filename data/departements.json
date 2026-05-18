@@ -1,0 +1,19 @@
+{
+  "departements": [
+    {
+      "id": "DEP-001",
+      "nom": "Informatique",
+      "chef_id": "ENS-001"
+    },
+    {
+      "id": "DEP-002",
+      "nom": "Mathématiques",
+      "chef_id": null
+    },
+    {
+      "id": "DEP-003",
+      "nom": "Physique",
+      "chef_id": null
+    }
+  ]
+}

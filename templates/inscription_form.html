@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Nouvelle inscription — SGU{% endblock %}
+{% block page_title %}Nouvelle inscription{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('liste_inscriptions') }}">Notes & Inscriptions</a> / Inscrire{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Inscrire un étudiant</h2>
+    <a href="{{ url_for('liste_inscriptions') }}" class="btn btn-secondary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6" />
+        </svg>
+        Retour
+    </a>
+</div>
+
+<div class="card" style="max-width:560px;">
+    <div class="card-header">
+        <span class="card-title">Paramètres de l'inscription</span>
+    </div>
+    <div style="padding:24px;">
+        <form method="POST">
+            <div style="display:flex; flex-direction:column; gap:16px;">
+                <div class="form-group">
+                    <label for="etudiant_search">Étudiant <span style="color:var(--red);">*</span></label>
+                    <input type="text" id="etudiant_search" list="students_datalist" 
+                           placeholder="Taper le nom ou le matricule..." 
+                           value="{% if selected_etudiant_id %}{{ selected_etudiant_id }}{% endif %}"
+                           required oninput="updateEtudiantId(this.value)">
+                    <input type="hidden" id="etudiant_id" name="etudiant_id" 
+                           value="{{ selected_etudiant_id }}" required>
+                    
+                    <datalist id="students_datalist">
+                        {% for e in etudiants %}
+                        <option value="{{ e.id }}">{{ e.prenom }} {{ e.nom }}</option>
+                        {% endfor %}
+                    </datalist>
+                </div>
+
+                <script>
+                    function updateEtudiantId(val) {
+                        // Si l'utilisateur a tapé/sélectionné un ID valide
+                        document.getElementById('etudiant_id').value = val;
+                    }
+                </script>
+
+                <div class="form-group">
+                    <label for="cours_id">Cours <span style="color:var(--red);">*</span></label>
+                    <select id="cours_id" name="cours_id" required>
+                        <option value="">— Sélectionner un cours —</option>
+                        {% for c in cours_list %}
+                        <option value="{{ c.id }}">{{ c.intitule }} — {{ c.code }} ({{ c.niveau }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date_inscription">Date d'inscription <span style="color:var(--red);">*</span></label>
+                    <input type="date" id="date_inscription" name="date_inscription" required
+                        value="{{ date_today }}" />
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ url_for('liste_inscriptions') }}" class="btn btn-secondary">Annuler</a>
+                <button type="submit" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    Confirmer l'inscription
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

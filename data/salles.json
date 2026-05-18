@@ -1,0 +1,22 @@
+{
+  "salles": [
+    {
+      "id": "SAL-001",
+      "code": "Amphi A",
+      "capacite": 200,
+      "type": "Amphi"
+    },
+    {
+      "id": "SAL-002",
+      "code": "Salle 101",
+      "capacite": 40,
+      "type": "Salle"
+    },
+    {
+      "id": "SAL-003",
+      "code": "Labo Info 1",
+      "capacite": 20,
+      "type": "Labo"
+    }
+  ]
+}

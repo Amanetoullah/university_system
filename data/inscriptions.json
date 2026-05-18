@@ -1,0 +1,109 @@
+{
+  "inscriptions": [
+    {
+      "id": "INS-001",
+      "etudiant_id": "ETU-001",
+      "cours_id": "CRS-001",
+      "date_inscription": "2025-09-10",
+      "statut": "valide",
+      "notes": {
+        "controle_continu": 18.0,
+        "examen_final": 18.0,
+        "tp": 18.0,
+        "rattrapage": 0.0,
+        "note_finale": 18.0
+      }
+    },
+    {
+      "id": "INS-002",
+      "etudiant_id": "ETU-001",
+      "cours_id": "CRS-002",
+      "date_inscription": "2025-09-10",
+      "statut": "valide",
+      "notes": {
+        "controle_continu": 12.0,
+        "examen_final": 13.5,
+        "tp": null,
+        "rattrapage": null,
+        "note_finale": 12.9
+      }
+    },
+    {
+      "id": "INS-003",
+      "etudiant_id": "ETU-002",
+      "cours_id": "CRS-001",
+      "date_inscription": "2025-09-10",
+      "statut": "valide",
+      "notes": {
+        "controle_continu": 10.0,
+        "examen_final": 11.0,
+        "note_finale": 10.6
+      }
+    },
+    {
+      "id": "INS-004",
+      "etudiant_id": "ETU-002",
+      "cours_id": "CRS-003",
+      "date_inscription": "2025-09-10",
+      "statut": "valide",
+      "notes": {
+        "controle_continu": 15.0,
+        "examen_final": 17.0,
+        "note_finale": 16.2
+      }
+    },
+    {
+      "id": "INS-005",
+      "etudiant_id": "ETU-003",
+      "cours_id": "CRS-002",
+      "date_inscription": "2025-09-10",
+      "statut": "valide",
+      "notes": {
+        "controle_continu": 18.0,
+        "examen_final": 19.0,
+        "tp": null,
+        "note_finale": 18.6
+      }
+    },
+    {
+      "id": "INS-006",
+      "etudiant_id": "ETU-005",
+      "cours_id": "CRS-003",
+      "date_inscription": "2026-05-10",
+      "statut": "actif",
+      "notes": {
+        "controle_continu": null,
+        "examen_final": null,
+        "note_finale": null
+      }
+    },
+    {
+      "id": "INS-007",
+      "etudiant_id": "ETU-006",
+      "cours_id": "CRS-004",
+      "date_inscription": "2026-05-13",
+      "statut": "actif",
+      "notes": {
+        "controle_continu": null,
+        "examen_final": null,
+        "tp": null,
+        "rattrapage": null,
+        "note_finale": null
+      }
+    },
+    {
+      "id": "INS-008",
+      "etudiant_id": "ETU-001",
+      "cours_id": "CRS-003",
+      "date_inscription": "2026-05-14",
+      "statut": "valide",
+      "notes": {
+        "controle_continu": 19.0,
+        "examen_final": 18.0,
+        "tp": 18.0,
+        "rattrapage": null,
+        "note_finale": 18.33
+      }
+    }
+  ]
+}

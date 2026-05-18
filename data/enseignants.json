@@ -1,0 +1,48 @@
+{
+  "enseignants": [
+    {
+      "id": "ENS-001",
+      "nom": "Ould Saleck",
+      "prenom": "Mohamed",
+      "email": "m.ouldsaleck@univ-nkc.mr",
+      "specialite": "Intelligence Artificielle",
+      "grade": "Professeur",
+      "departement_id": "DEP-INFO",
+      "date_recrutement": "2010-09-01",
+      "actif": true
+    },
+    {
+      "id": "ENS-002",
+      "nom": "Sow",
+      "prenom": "Ibrahima",
+      "email": "i.sow@univ-nkc.mr",
+      "specialite": "Bases de Données",
+      "grade": "Maître de Conférences",
+      "departement_id": "DEP-INFO",
+      "date_recrutement": "2015-09-01",
+      "actif": true
+    },
+    {
+      "id": "ENS-003",
+      "nom": "Vall",
+      "prenom": "Aichetou",
+      "email": "a.vall@univ-nkc.mr",
+      "specialite": "Algorithmique",
+      "grade": "Maître Assistant",
+      "departement_id": "DEP-INFO",
+      "date_recrutement": "2018-09-01",
+      "actif": true
+    },
+    {
+      "id": "ENS-004",
+      "nom": "Ely Mahmoud ",
+      "prenom": "Mohamed ",
+      "email": "medelymahmoud@univ-nkc.mr",
+      "specialite": "Réseaux",
+      "grade": "Professeur",
+      "departement_id": "DEP-INFO",
+      "date_recrutement": "2026-05-01",
+      "actif": true
+    }
+  ]
+}

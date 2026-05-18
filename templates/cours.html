@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Cours — SGU{% endblock %}
+{% block page_title %}Cours{% endblock %}
+{% block breadcrumb %}Gestion / Cours{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Cours</h2>
+    <a href="{{ url_for('ajouter_cours') }}" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        Créer un cours
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span class="card-title">
+            Offre de formation
+            <span class="stat-badge badge-amber">{{ cours_list|length }}</span>
+        </span>
+    </div>
+
+    {% if cours_list %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Intitulé</th>
+                    <th>Niveau / Semestre</th>
+                    <th>Crédits</th>
+                    <th>CM / TD</th>
+                    <th>Enseignant</th>
+                    <th>Places</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cours_list %}
+                {% set c = item.cours %}
+                <tr>
+                    <td>
+                        <div
+                            style="font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; color:var(--accent-lt);">
+                            {{ c.code }}</div>
+                        <div style="font-size:10px; color:var(--text-3); margin-top:2px;"><span class="id-tag"
+                                style="font-size:10px;">{{ c.id }}</span></div>
+                    </td>
+                    <td>
+                        <div style="font-weight:500; color:var(--text);">{{ c.intitule }}</div>
+                        {% if c.description %}
+                        <div style="font-size:11px; color:var(--text-3); margin-top:2px;">{{ c.description[:60] }}{% if
+                            c.description|length > 60 %}…{% endif %}</div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div style="display:flex; flex-direction:column; gap:4px;">
+                            <span class="level-badge">{{ c.niveau }}</span>
+                            <span class="stat-badge badge-sky" style="font-size:10px;">{{ c.filiere }}</span>
+                        </div>
+                        <div style="font-size:11px; color:var(--text-3); margin-top:6px;">{{ c.semestre }}</div>
+                    </td>
+                    <td>
+                        <span class="stat-badge badge-indigo">{{ c.credits }} ECTS</span>
+                    </td>
+                    <td style="font-size:12px; color:var(--text-2);">{{ c.heures_cm }}h CM / {{ c.heures_td }}h TD</td>
+                    <td style="font-size:12px; color:var(--text-2);">{{ item.enseignant_nom }}</td>
+                    <td>
+                        {% set pct = (item.places / c.capacite_max * 100)|round if c.capacite_max > 0 else 0 %}
+                        <div style="font-size:12px; margin-bottom:5px;">
+                            <span
+                                style="font-weight:600; color:{% if item.places > 5 %}var(--green){% elif item.places > 0 %}var(--amber){% else %}var(--red){% endif %};">{{
+                                item.places }}</span>
+                            <span style="color:var(--text-3);"> / {{ c.capacite_max }}</span>
+                        </div>
+                        <div class="progress-wrap" style="width:70px;">
+                            <div class="progress-bar {% if item.places > 5 %}green{% elif item.places > 0 %}amber{% else %}red{% endif %}"
+                                style="width:{{ pct }}%;"></div>
+                        </div>
+                    </td>
+                    <td>
+                        <div style="display:flex; gap:4px; justify-content:flex-end;">
+                            <a href="{{ url_for('stats_cours', id=c.id) }}" class="btn btn-secondary btn-sm"
+                                title="Statistiques">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                </svg>
+                                Stats
+                            </a>
+                            <form method="POST" action="{{ url_for('supprimer_cours', id=c.id) }}"
+                                onsubmit="return confirm('Supprimer le cours «&nbsp;{{ c.intitule }}&nbsp;» ?');"
+                                style="display:inline;">
+                                <button type="submit" class="btn btn-danger btn-sm" title="Supprimer">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3 6 5 6 21 6" />
+                                        <path d="M19 6l-1 14H6L5 6" />
+                                        <path d="M9 6V4h6v2" />
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+        </div>
+        <p>Aucun cours enregistré.</p>
+        <a href="{{ url_for('ajouter_cours') }}" class="btn btn-primary">Créer le premier cours</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

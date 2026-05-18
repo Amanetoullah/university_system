@@ -1,0 +1,76 @@
+{
+  "etudiants": [
+    {
+      "id": "ETU-001",
+      "nom": "Cheikh",
+      "prenom": "Amanetoullah",
+      "email": "amanetoullah.cheikh.m1@univ-nkc.mr",
+      "date_naissance": "2000-03-15",
+      "departement_id": "DEP-INFO",
+      "niveau": "M1",
+      "date_inscription": "2025-09-01",
+      "actif": true,
+      "filiere": "Intelligence Artificielle"
+    },
+    {
+      "id": "ETU-002",
+      "nom": "Ba",
+      "prenom": "Moussa",
+      "email": "moussa.ba@univ-nkc.mr",
+      "date_naissance": "1999-07-22",
+      "departement_id": "DEP-INFO",
+      "niveau": "M1",
+      "date_inscription": "2025-09-01",
+      "actif": true,
+      "filiere": "Intelligence Artificielle"
+    },
+    {
+      "id": "ETU-003",
+      "nom": "Mint Ahmed",
+      "prenom": "Fatimetou",
+      "email": "fatimetou.mintahmed@univ-nkc.mr",
+      "date_naissance": "2001-01-10",
+      "departement_id": "DEP-INFO",
+      "niveau": "M1",
+      "date_inscription": "2025-09-01",
+      "actif": true,
+      "filiere": "Intelligence Artificielle"
+    },
+    {
+      "id": "ETU-004",
+      "nom": "Saghir",
+      "prenom": "Soufiane",
+      "email": "soufianesaghir@gmail.com",
+      "date_naissance": "2000-12-31",
+      "departement_id": "DEP-INFO",
+      "niveau": "M1",
+      "date_inscription": "2026-04-05",
+      "actif": true,
+      "filiere": "Génie Logiciel"
+    },
+    {
+      "id": "ETU-005",
+      "nom": "Demba",
+      "prenom": "Sidi",
+      "email": "sidi.demba@univ.mr",
+      "date_naissance": "2026-05-10",
+      "departement_id": "DEP-INFO",
+      "niveau": "L3",
+      "date_inscription": "2026-05-10",
+      "actif": true,
+      "filiere": "Génie Logiciel"
+    },
+    {
+      "id": "ETU-006",
+      "nom": "Sidi",
+      "prenom": "Selemha",
+      "email": "selemha.sidi@univ.com",
+      "date_naissance": "2001-04-18",
+      "departement_id": "DEP-INFO",
+      "niveau": "M2",
+      "date_inscription": "2026-05-13",
+      "actif": true,
+      "filiere": "Réseaux"
+    }
+  ]
+}

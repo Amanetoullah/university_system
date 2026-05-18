@@ -1,0 +1,69 @@
+{
+  "cours": [
+    {
+      "id": "CRS-001",
+      "code": "M1-IA-TD",
+      "intitule": "Traitement des Données",
+      "credits": 4,
+      "heures_cm": 20,
+      "heures_td": 20,
+      "semestre": "S1",
+      "annee_universitaire": "2025-2026",
+      "enseignant_id": "ENS-002",
+      "departement_id": "DEP-INFO",
+      "capacite_max": 40,
+      "description": "Modélisation et manipulation de données complexes en Python et JSON",
+      "niveau": "M1",
+      "filiere": "Intelligence Artificielle"
+    },
+    {
+      "id": "CRS-002",
+      "code": "M1-IA-ML",
+      "intitule": "Machine Learning",
+      "credits": 5,
+      "heures_cm": 30,
+      "heures_td": 20,
+      "semestre": "S1",
+      "annee_universitaire": "2025-2026",
+      "enseignant_id": "ENS-001",
+      "departement_id": "DEP-INFO",
+      "capacite_max": 40,
+      "description": "Introduction aux algorithmes d'apprentissage automatique",
+      "niveau": "M1",
+      "filiere": "Intelligence Artificielle"
+    },
+    {
+      "id": "CRS-003",
+      "code": "M1-IA-ALGO",
+      "intitule": "Algorithmique Avancée",
+      "credits": 4,
+      "heures_cm": 25,
+      "heures_td": 15,
+      "semestre": "S1",
+      "annee_universitaire": "2025-2026",
+      "enseignant_id": "ENS-003",
+      "departement_id": "DEP-INFO",
+      "capacite_max": 40,
+      "description": "Algorithmes de complexité avancée et structures de données",
+      "niveau": "M1",
+      "filiere": "Intelligence Artificielle"
+    },
+    {
+      "id": "CRS-004",
+      "code": "INFO-004",
+      "intitule": "Administration Système et réseau",
+      "credits": 3,
+      "heures_cm": 15,
+      "heures_td": 15,
+      "semestre": "S9",
+      "annee_universitaire": "2025-2026",
+      "enseignant_id": "ENS-004",
+      "departement_id": "DEP-INFO",
+      "capacite_max": 20,
+      "description": "ce cours  represnete les bases de l'adminstration de Linux et Windows , configuration des services : DNS , DHCP...\r\n",
+      "niveau": "M2",
+      "salle": "SAL-003",
+      "filiere": "Réseaux"
+    }
+  ]
+}

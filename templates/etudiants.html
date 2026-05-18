@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block title %}Étudiants — SGU{% endblock %}
+{% block page_title %}Étudiants{% endblock %}
+{% block breadcrumb %}Gestion / Étudiants{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Étudiants</h2>
+    <a href="{{ url_for('ajouter_etudiant') }}" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        Ajouter un étudiant
+    </a>
+</div>
+
+<!-- FILTER BAR -->
+<form method="GET" action="{{ url_for('liste_etudiants') }}">
+    <div class="filter-bar">
+        <div class="form-group" style="flex:1; min-width:160px;">
+            <label>Matricule</label>
+            <input type="text" name="matricule" placeholder="ETU-001" value="{{ request.args.get('matricule', '') }}">
+        </div>
+        <div class="form-group" style="flex:1; min-width:160px;">
+            <label>Filière</label>
+            <input type="text" name="filiere" placeholder="Ex: Mathématiques..."
+                value="{{ request.args.get('filiere', '') }}">
+        </div>
+        <div class="form-group" style="width:120px;">
+            <label>Niveau</label>
+            <select name="niveau">
+                <option value="">Tous</option>
+                {% for n in ['L1','L2','L3','M1','M2','D'] %}
+                <option value="{{ n }}" {{ 'selected' if request.args.get('niveau')==n }}>{{ n }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div style="display:flex; gap:6px; padding-bottom:1px;">
+            <button type="submit" class="btn btn-primary btn-sm">Filtrer</button>
+            <a href="{{ url_for('liste_etudiants') }}" class="btn btn-secondary btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="1 4 1 10 7 10" />
+                    <path d="M3.51 15a9 9 0 1 0 .49-4" />
+                </svg>
+            </a>
+        </div>
+    </div>
+</form>
+
+<div class="card" style="border-radius:0 0 var(--radius-lg) var(--radius-lg); border-top:none;">
+    <div class="card-header">
+        <span class="card-title">
+            Liste des étudiants
+            <span class="stat-badge badge-indigo">{{ etudiants|length }}</span>
+        </span>
+    </div>
+
+    {% if etudiants %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Matricule</th>
+                    <th>Étudiant</th>
+                    <th>Email</th>
+                    <th>Département</th>
+                    <th>Filière</th>
+                    <th>Niveau</th>
+                    <th>Statut</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in etudiants %}
+                <tr>
+                    <td><span class="id-tag">{{ e.id }}</span></td>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div class="avatar">{{ e.prenom[0] }}{{ e.nom[0] }}</div>
+                            <div>
+                                <div style="font-weight:500; color:var(--text);">{{ e.prenom }} {{ e.nom }}</div>
+                                <div style="font-size:11px; color:var(--text-3);">{{ e.date_naissance }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="color:var(--text-2); font-size:12px;">{{ e.email }}</td>
+                    <td style="color:var(--text-2); font-size:12px;">{{ e.departement_id }}</td>
+                    <td style="font-size:12px;">{{ e.filiere }}</td>
+                    <td><span class="level-badge">{{ e.niveau }}</span></td>
+                    <td>
+                        {% if e.actif %}
+                        <span class="chip chip-actif">Actif</span>
+                        {% else %}
+                        <span class="chip chip-echec">Inactif</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div style="display:flex; gap:4px; justify-content:flex-end;">
+                            <form method="POST" action="{{ url_for('inscription_automatique', id=e.id) }}"
+                                style="display:inline;">
+                                <button type="submit" class="btn btn-indigo btn-sm" title="Inscription auto. à la filière">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                                    </svg>
+                                    Auto
+                                </button>
+                            </form>
+                            <a href="{{ url_for('inscrire', etudiant_id=e.id) }}" class="btn btn-primary btn-sm"
+                                title="Inscrire à un cours">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <line x1="19" y1="8" x2="19" y2="14" />
+                                    <line x1="16" y1="11" x2="22" y2="11" />
+                                </svg>
+                                Inscrire
+                            </a>
+                            <a href="{{ url_for('attestation_inscription', id=e.id) }}" class="btn btn-secondary btn-sm"
+                                title="Attestation d'inscription">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                    <line x1="16" y1="13" x2="8" y2="13" />
+                                    <line x1="16" y1="17" x2="8" y2="17" />
+                                    <polyline points="10 9 9 9 8 9" />
+                                </svg>
+                                Attest.
+                            </a>
+                            <a href="{{ url_for('saisir_notes', etudiant_id=e.id) }}" class="btn btn-success btn-sm"
+                                title="Saisir notes">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 20h9" />
+                                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                                </svg>
+                                Notes
+                            </a>
+                            <a href="{{ url_for('releve_notes', id=e.id) }}" class="btn btn-secondary btn-sm"
+                                title="Relevé de notes">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                </svg>
+                                Relevé
+                            </a>
+                            <a href="{{ url_for('modifier_etudiant', id=e.id) }}" class="btn btn-secondary btn-sm"
+                                title="Modifier">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                                </svg>
+                            </a>
+                            <form method="POST" action="{{ url_for('supprimer_etudiant', id=e.id) }}"
+                                onsubmit="return confirm('Confirmer la suppression de {{ e.prenom }} {{ e.nom }} ?');"
+                                style="display:inline;">
+                                <button type="submit" class="btn btn-danger btn-sm" title="Supprimer">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3 6 5 6 21 6" />
+                                        <path d="M19 6l-1 14H6L5 6" />
+                                        <path d="M10 11v6M14 11v6" />
+                                        <path d="M9 6V4h6v2" />
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+            </svg>
+        </div>
+        <p>Aucun étudiant ne correspond aux critères de recherche.</p>
+        <a href="{{ url_for('ajouter_etudiant') }}" class="btn btn-primary">Ajouter un étudiant</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

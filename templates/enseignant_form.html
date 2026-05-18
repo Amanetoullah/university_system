@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Ajouter un enseignant — SGU{% endblock %}
+{% block page_title %}Ajouter un enseignant{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('liste_enseignants') }}">Enseignants</a> / Ajouter{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Nouvel enseignant</h2>
+    <a href="{{ url_for('liste_enseignants') }}" class="btn btn-secondary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6" />
+        </svg>
+        Retour
+    </a>
+</div>
+
+<div class="card" style="max-width:720px;">
+    <div class="card-header">
+        <span class="card-title">Informations de l'enseignant</span>
+    </div>
+    <div style="padding:24px;">
+        <form method="POST">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="nom">Nom de famille <span style="color:var(--red);">*</span></label>
+                    <input type="text" id="nom" name="nom" required placeholder="Ex: Ould Ahmed" />
+                </div>
+                <div class="form-group">
+                    <label for="prenom">Prénom <span style="color:var(--red);">*</span></label>
+                    <input type="text" id="prenom" name="prenom" required placeholder="Ex: Mohamed" />
+                </div>
+                <div class="form-group full">
+                    <label for="email">Adresse email <span style="color:var(--red);">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="prof@univ-nkc.mr" />
+                </div>
+                <div class="form-group full">
+                    <label for="specialite">Spécialité <span style="color:var(--red);">*</span></label>
+                    <input type="text" id="specialite" name="specialite" required
+                        placeholder="Ex: Intelligence Artificielle" />
+                </div>
+                <div class="form-group">
+                    <label for="grade">Grade <span style="color:var(--red);">*</span></label>
+                    <select id="grade" name="grade" required>
+                        <option value="">— Sélectionner —</option>
+                        <option>Professeur</option>
+                        <option>Maître de Conférences</option>
+                        <option>Maître Assistant</option>
+                        <option>Attaché Temporaire</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="departement_id">Département <span style="color:var(--red);">*</span></label>
+                    <select id="departement_id" name="departement_id" required>
+                        {% for dep_id, dep_info in depts_config.items() %}
+                        <option value="{{ dep_id }}">{{ dep_info.nom }} ({{ dep_id }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date_recrutement">Date de recrutement <span style="color:var(--red);">*</span></label>
+                    <input type="date" id="date_recrutement" name="date_recrutement" required />
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ url_for('liste_enseignants') }}" class="btn btn-secondary">Annuler</a>
+                <button type="submit" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    Enregistrer
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

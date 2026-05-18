@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'ajouter' %}Créer{% else %}Modifier{% endif %} un cours — SGU{% endblock %}
+{% block page_title %}{% if mode == 'ajouter' %}Créer{% else %}Modifier{% endif %} un cours{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('liste_cours') }}">Cours</a> / {{ mode|capitalize }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>{% if mode == 'ajouter' %}Nouveau cours{% else %}Modifier le cours{% endif %}</h2>
+    <a href="{{ url_for('liste_cours') }}" class="btn btn-secondary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6" />
+        </svg>
+        Retour
+    </a>
+</div>
+
+<div class="card" style="max-width:760px;">
+    <div class="card-header">
+        <span class="card-title">Informations du cours</span>
+    </div>
+    <div style="padding:24px;">
+        <form method="POST">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="code">Code <span style="color:var(--red);">*</span></label>
+                    <input type="text" id="code" name="code" required value="{{ cours.code if cours else '' }}"
+                        placeholder="Ex: INFO-301" />
+                </div>
+                <div class="form-group">
+                    <label for="intitule">Intitulé <span style="color:var(--red);">*</span></label>
+                    <input type="text" id="intitule" name="intitule" required
+                        value="{{ cours.intitule if cours else '' }}" placeholder="Ex: Algorithmique avancée" />
+                </div>
+
+                <div class="form-group">
+                    <label for="enseignant_id">Enseignant responsable <span style="color:var(--red);">*</span></label>
+                    <select id="enseignant_id" name="enseignant_id" required>
+                        {% for ens in enseignants %}
+                        <option value="{{ ens.id }}" {{ 'selected' if cours and cours.enseignant_id==ens.id }}>
+                            {{ ens.prenom }} {{ ens.nom }} ({{ ens.id }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="departement_id">Département <span style="color:var(--red);">*</span></label>
+                    <select id="departement_id" name="departement_id" required>
+                        <option value="">— Sélectionner —</option>
+                        {% for dep in departements %}
+                        <option value="{{ dep.id }}" {{ 'selected' if cours and cours.departement_id==dep.id }}>
+                            {{ dep.nom }} ({{ dep.id }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="niveau">Niveau <span style="color:var(--red);">*</span></label>
+                    <select id="niveau" name="niveau" required onchange="updateSemesters()">
+                        {% for niv in niveaux_config.keys() %}
+                        <option value="{{ niv }}" {{ 'selected' if cours and cours.niveau==niv }}>{{ niv }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="semestre">Semestre <span style="color:var(--red);">*</span></label>
+                    <select id="semestre" name="semestre" required></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="credits">Crédits ECTS <span style="color:var(--red);">*</span></label>
+                    <input type="number" id="credits" name="credits" required
+                        value="{{ cours.credits if cours else 3 }}" min="1" max="15" />
+                </div>
+                <div class="form-group">
+                    <label for="capacite_max">Capacité maximale <span style="color:var(--red);">*</span></label>
+                    <input type="number" id="capacite_max" name="capacite_max" required
+                        value="{{ cours.capacite_max if cours else 30 }}" min="5" />
+                </div>
+
+                <div class="form-group">
+                    <label for="heures_cm">Heures CM <span style="color:var(--red);">*</span></label>
+                    <input type="number" id="heures_cm" name="heures_cm" required
+                        value="{{ cours.heures_cm if cours else 15 }}" min="0" />
+                </div>
+                <div class="form-group">
+                    <label for="heures_td">Heures TD <span style="color:var(--red);">*</span></label>
+                    <input type="number" id="heures_td" name="heures_td" required
+                        value="{{ cours.heures_td if cours else 15 }}" min="0" />
+                </div>
+
+                <div class="form-group">
+                    <label for="annee_universitaire">Année universitaire <span
+                            style="color:var(--red);">*</span></label>
+                    <input type="text" id="annee_universitaire" name="annee_universitaire" required
+                        value="{{ cours.annee_universitaire if cours else '2025-2026' }}" />
+                </div>
+                <div class="form-group">
+                    <label for="salle">Salle <span style="color:var(--red);">*</span></label>
+                    <select id="salle" name="salle" required>
+                        <option value="Non assignée">Non assignée</option>
+                        {% for s in salles %}
+                        <option value="{{ s.id }}" {{ 'selected' if cours and cours.salle==s.id }}>
+                            {{ s.code }} ({{ s.type }} - {{ s.capacite }} places)
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="filiere">Filière <span style="color:var(--red);">*</span></label>
+                    <select id="filiere" name="filiere" required>
+                        <option value="Générale">Générale (Tous)</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description"
+                        placeholder="Description du cours...">{{ cours.description if cours else '' }}</textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="{{ url_for('liste_cours') }}" class="btn btn-secondary">Annuler</a>
+                <button type="submit" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    {% if mode == 'ajouter' %}Enregistrer{% else %}Mettre à jour{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const niveauxConfig = {{ niveaux_config | tojson | safe }};
+    const deptsConfig = {{ depts_config | tojson | safe }};
+    const currentSemestre = "{{ cours.semestre if cours else '' }}";
+    const currentFiliere = "{{ cours.filiere if cours else 'Générale' }}";
+
+    function updateSemesters() {
+        const niveau = document.getElementById("niveau").value;
+        const sel = document.getElementById("semestre");
+        sel.innerHTML = "";
+        (niveauxConfig[niveau] || []).forEach(sem => {
+            const opt = document.createElement("option");
+            opt.value = sem; opt.textContent = sem;
+            if (sem === currentSemestre) opt.selected = true;
+            sel.appendChild(opt);
+        });
+    }
+
+    function updateFilieres() {
+        const deptId = document.getElementById("departement_id").value;
+        const sel = document.getElementById("filiere");
+        sel.innerHTML = '<option value="Générale">Générale (Tous)</option>';
+        
+        if (deptsConfig[deptId]) {
+            deptsConfig[deptId].filieres.forEach(f => {
+                const opt = document.createElement("option");
+                opt.value = f; opt.textContent = f;
+                if (f === currentFiliere) opt.selected = true;
+                sel.appendChild(opt);
+            });
+        }
+    }
+
+    document.getElementById("departement_id").addEventListener("change", updateFilieres);
+    document.addEventListener("DOMContentLoaded", () => {
+        updateSemesters();
+        updateFilieres();
+    });
+</script>
+{% endblock %}

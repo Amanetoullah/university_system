@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord — SGU{% endblock %}
+{% block page_title %}Tableau de bord{% endblock %}
+{% block breadcrumb %}Vue d'ensemble{% endblock %}
+
+{% block content %}
+
+<!-- KPI CARDS -->
+<div class="stat-grid">
+    <div class="stat-card indigo">
+        <div class="stat-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+        </div>
+        <div class="stat-value">{{ nb_etudiants }}</div>
+        <div class="stat-label">Étudiants inscrits</div>
+        <span class="stat-badge badge-indigo">Actifs</span>
+    </div>
+
+    <div class="stat-card sky">
+        <div class="stat-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 17v4" />
+            </svg>
+        </div>
+        <div class="stat-value">{{ nb_enseignants }}</div>
+        <div class="stat-label">Enseignants</div>
+        <span class="stat-badge badge-sky">Corps pédagogique</span>
+    </div>
+
+    <div class="stat-card amber">
+        <div class="stat-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+        </div>
+        <div class="stat-value">{{ nb_cours }}</div>
+        <div class="stat-label">Cours ouverts</div>
+        <span class="stat-badge badge-amber">Offre de formation</span>
+    </div>
+
+    <div class="stat-card green">
+        <div class="stat-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+        </div>
+        <div class="stat-value">{{ nb_inscriptions }}</div>
+        <div class="stat-label">Inscriptions pédagogiques</div>
+        <span class="stat-badge badge-green">Total</span>
+    </div>
+
+    {% if taux_reussite is not none %}
+    <div class="stat-card indigo">
+        <div class="stat-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+        </div>
+        <div class="stat-value">{{ taux_reussite }}<small
+                style="font-size:14px;font-weight:500;color:var(--text-2);">%</small></div>
+        <div class="stat-label">Taux de réussite global</div>
+        <span class="stat-badge badge-indigo">Moyenne {{ moyenne_globale }}/20</span>
+    </div>
+    {% endif %}
+</div>
+
+<!-- CONTENT GRID -->
+<div style="display:grid; grid-template-columns: 1fr 340px; gap:18px;">
+
+    <!-- Classement -->
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+                Classement étudiants
+            </span>
+            <a href="{{ url_for('liste_etudiants') }}" class="btn btn-secondary btn-sm">Voir tout</a>
+        </div>
+        <div style="padding: 4px 0;">
+            {% if classement %}
+            {% for item in classement %}
+            <div
+                style="display:flex; align-items:center; gap:14px; padding:12px 20px; border-bottom:1px solid var(--border);">
+                <div
+                    style="width:24px; text-align:center; font-size:13px; font-weight:700; color:{% if loop.index == 1 %}var(--amber){% elif loop.index == 2 %}var(--text-2){% elif loop.index == 3 %}#cd7f32{% else %}var(--text-3){% endif %};">
+                    {{ loop.index }}
+                </div>
+                <div style="flex:1; min-width:0;">
+                    <div
+                        style="font-size:13px; font-weight:500; color:var(--text); margin-bottom:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                        {{ item.nom }}</div>
+                    <div class="progress-wrap" style="width:100%;">
+                        <div class="progress-bar {% if item.moyenne >= 10 %}green{% else %}red{% endif %}"
+                            style="width:{{ (item.moyenne / 20 * 100)|round }}%;"></div>
+                    </div>
+                </div>
+                <div style="text-align:right; flex-shrink:0;">
+                    <div
+                        style="font-size:14px; font-weight:600; color:{% if item.moyenne >= 10 %}var(--green){% else %}var(--red){% endif %};">
+                        {{ item.moyenne }}/20</div>
+                    <div style="font-size:11px; color:var(--text-3); margin-top:1px;">{{ item.credits_valides }}/{{
+                        item.credits_totaux }} ECTS</div>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                </div>
+                <p>Aucune note enregistrée</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Right column -->
+    <div style="display:flex; flex-direction:column; gap:18px;">
+
+        <!-- Actions rapides -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">Actions rapides</span>
+            </div>
+            <div style="padding:12px; display:flex; flex-direction:column; gap:6px;">
+                <a href="{{ url_for('ajouter_etudiant') }}" class="btn btn-secondary"
+                    style="justify-content:flex-start;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="8.5" cy="7" r="4" />
+                        <line x1="20" y1="8" x2="20" y2="14" />
+                        <line x1="23" y1="11" x2="17" y2="11" />
+                    </svg>
+                    Ajouter un étudiant
+                </a>
+                <a href="{{ url_for('ajouter_enseignant') }}" class="btn btn-secondary"
+                    style="justify-content:flex-start;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <path d="M8 21h8M12 17v4" />
+                    </svg>
+                    Ajouter un enseignant
+                </a>
+                <a href="{{ url_for('ajouter_cours') }}" class="btn btn-secondary" style="justify-content:flex-start;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                    Créer un cours
+                </a>
+                <a href="{{ url_for('inscrire') }}" class="btn btn-primary"
+                    style="justify-content:flex-start; margin-top:4px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="12" y1="18" x2="12" y2="12" />
+                        <line x1="9" y1="15" x2="15" y2="15" />
+                    </svg>
+                    Nouvelle inscription
+                </a>
+            </div>
+        </div>
+
+        <!-- Informations système -->
+        <div class="card">
+            <div class="card-header">
+                <span class="card-title">Informations système</span>
+            </div>
+            <div style="padding:4px 0;">
+                <div class="info-row" style="padding:8px 20px; border-bottom:1px solid var(--border);">
+                    <span class="info-key">Université</span>
+                    <span class="info-val">Nouakchott</span>
+                </div>
+                <div class="info-row" style="padding:8px 20px; border-bottom:1px solid var(--border);">
+                    <span class="info-key">Mention</span>
+                    <span class="info-val">M1 Intelligence Artificielle</span>
+                </div>
+                <div class="info-row" style="padding:8px 20px; border-bottom:1px solid var(--border);">
+                    <span class="info-key">Année universitaire</span>
+                    <span class="info-val">2025 – 2026</span>
+                </div>
+                <div class="info-row" style="padding:8px 20px; border-bottom:1px solid var(--border);">
+                    <span class="info-key">Pondération CC</span>
+                    <span class="info-val">40%</span>
+                </div>
+                <div class="info-row" style="padding:8px 20px;">
+                    <span class="info-key">Pondération Examen</span>
+                    <span class="info-val">60%</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

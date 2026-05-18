@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Enseignants — SGU{% endblock %}
+{% block page_title %}Enseignants{% endblock %}
+{% block breadcrumb %}Gestion / Enseignants{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Enseignants</h2>
+    <a href="{{ url_for('ajouter_enseignant') }}" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+        </svg>
+        Ajouter un enseignant
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span class="card-title">
+            Corps enseignant
+            <span class="stat-badge badge-sky">{{ enseignants|length }}</span>
+        </span>
+    </div>
+
+    {% if enseignants %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Matricule</th>
+                    <th>Enseignant</th>
+                    <th>Grade</th>
+                    <th>Spécialité</th>
+                    <th>Département</th>
+                    <th>Date recrutement</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in enseignants %}
+                <tr>
+                    <td><span class="id-tag">{{ e.id }}</span></td>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div class="avatar" style="background:linear-gradient(135deg,#0ea5e9,#4f6ef7);">
+                                {{ e.prenom[0] }}{{ e.nom[0] }}
+                            </div>
+                            <div>
+                                <div style="font-weight:500; color:var(--text);">{{ e.prenom }} {{ e.nom }}</div>
+                                <div style="font-size:11px; color:var(--text-3);">{{ e.email }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="stat-badge badge-sky">{{ e.grade }}</span></td>
+                    <td style="color:var(--text-2); font-size:13px;">{{ e.specialite }}</td>
+                    <td style="color:var(--text-3); font-size:12px;">{{ e.departement_id }}</td>
+                    <td style="color:var(--text-3); font-size:12px;">{{ e.date_recrutement }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('supprimer_enseignant', id=e.id) }}"
+                            onsubmit="return confirm('Confirmer la suppression de {{ e.prenom }} {{ e.nom }} ?');"
+                            style="display:flex; justify-content:flex-end;">
+                            <button type="submit" class="btn btn-danger btn-sm" title="Supprimer">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3 6 5 6 21 6" />
+                                    <path d="M19 6l-1 14H6L5 6" />
+                                    <path d="M10 11v6M14 11v6" />
+                                    <path d="M9 6V4h6v2" />
+                                </svg>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 17v4" />
+            </svg>
+        </div>
+        <p>Aucun enseignant enregistré.</p>
+        <a href="{{ url_for('ajouter_enseignant') }}" class="btn btn-primary">Ajouter le premier enseignant</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
